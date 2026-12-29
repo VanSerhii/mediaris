@@ -10,7 +10,7 @@ A player for music, video, TV, radio, podcasts and audiobooks on Ubuntu. GTK 4, 
 ![10 languages](https://img.shields.io/badge/languages-10-4a86cf)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-5e5c64)](LICENSE)
 
-**[Download](https://github.com/VanSerhii/mediaris/releases/latest)** · [Installation](#installation) · [Русский](README.md)
+**[Download](https://github.com/VanSerhii/mediaris/releases/latest)** · [Installation](#installation) · [YouTube](https://www.youtube.com/@VanSerhii) · [Русский](README.md)
 
 </div>
 
@@ -165,7 +165,7 @@ App menu → “Report a problem”: the report is prepared for you and can be r
 
 ## License
 
-[GPL-3.0](LICENSE), by [VanSerhii](https://github.com/VanSerhii). Additional terms on keeping the author's name: [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt). Modules and their licences are listed in the app: Settings → “Code and licences”.
+[GPL-3.0](LICENSE), by [VanSerhii](https://github.com/VanSerhii), [YouTube channel](https://www.youtube.com/@VanSerhii). Additional terms on keeping the author's name: [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt). Modules and their licences are listed in the app: Settings → “Code and licences”.
 
 Building and internals (in Russian): [DEVELOPING.md](DEVELOPING.md).
 

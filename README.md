@@ -10,7 +10,7 @@
 ![Языков: 10](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%B2-10-4a86cf)
 [![GPL-3.0](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-5e5c64)](LICENSE)
 
-**[Скачать](https://github.com/VanSerhii/mediaris/releases/latest)** · [Установка](#установка) · [Что нового](CHANGELOG.md) · [English](README.en.md)
+**[Скачать](https://github.com/VanSerhii/mediaris/releases/latest)** · [Установка](#установка) · [Что нового](CHANGELOG.md) · [Видео на YouTube](https://www.youtube.com/@VanSerhii) · [English](README.en.md)
 
 </div>
 
@@ -172,7 +172,7 @@ Mediaris - только проигрыватель. Плейлисты, серв
 
 ## Лицензия
 
-[GPL-3.0](LICENSE), автор [VanSerhii](https://github.com/VanSerhii). Дополнительные условия о сохранении имени автора: [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt). Модули и их лицензии перечислены в программе: «Настройки» → «Код и лицензии».
+[GPL-3.0](LICENSE), автор [VanSerhii](https://github.com/VanSerhii), [канал на YouTube](https://www.youtube.com/@VanSerhii). Дополнительные условия о сохранении имени автора: [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt). Модули и их лицензии перечислены в программе: «Настройки» → «Код и лицензии».
 
 Сборка и устройство программы: [DEVELOPING.md](DEVELOPING.md).
 
