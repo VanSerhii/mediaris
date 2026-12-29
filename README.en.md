@@ -108,8 +108,6 @@ Press the phone icon at the bottom of the sidebar and point the camera at the co
 
 A new phone connects only after it is allowed on the computer. While the remote is off, the network port is closed.
 
-> This is the first release of the Android app. If the phone does not find the computer, [let us know](https://github.com/VanSerhii/mediaris/issues) and mention the model.
-
 ## From the couch
 
 ![Large view for a TV and the remote](docs/images/couch-en.webp)
