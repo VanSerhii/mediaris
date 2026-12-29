@@ -49,4 +49,11 @@ jobs:
           test "$(dpkg-deb -f out/*.deb Version)" = "1:$version"
           { echo "## Что нового"; awk -v v="## $version" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md; } > notes.md
           cp mediaris/remote.apk out/mediaris-remote.apk
-          gh release create "$TAG" out/mediaris_${version}_all.deb out/mediaris-remote.apk --title "Mediaris $version" --notes-file notes.md --latest
+          files="out/mediaris_${version}_all.deb out/mediaris-remote.apk"
+          # Выпуск мог быть уже создан на сайте вместе с меткой: тогда дополняем его файлами и описанием
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" $files --clobber
+            gh release edit "$TAG" --title "Mediaris $version" --notes-file notes.md --latest
+          else
+            gh release create "$TAG" $files --title "Mediaris $version" --notes-file notes.md --latest
+          fi
