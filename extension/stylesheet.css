@@ -1,0 +1,39 @@
+.mediaris-line { spacing: 7px; }
+.mediaris-label { max-width: 170px; }
+.mediaris-mini { width: 20px; height: 20px; border-radius: 5px; }
+.mediaris-bars { width: 22px; height: 16px; }
+.mediaris-menu { color: white; border-radius: 26px; padding: 0; box-shadow: none; border: 1px solid rgba(255,255,255,.12); }
+.mediaris-item, .mediaris-item:hover, .mediaris-item:focus, .mediaris-item:selected { padding: 18px; background-color: transparent; color: white; }
+.mediaris-column { width: 350px; spacing: 14px; }
+.mediaris-top { spacing: 16px; }
+.mediaris-cover { width: 116px; height: 116px; border-radius: 18px; background-size: cover; background-position: center; background-color: rgba(255,255,255,.1); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+.mediaris-words { spacing: 5px; }
+.mediaris-kind { spacing: 6px; color: rgba(255,255,255,.75); }
+.mediaris-kindname { font-size: .82em; font-weight: 700; }
+.mediaris-title { font-weight: 800; font-size: 1.28em; }
+.mediaris-artist { color: rgba(255,255,255,.72); }
+.mediaris-time, .mediaris-next { font-size: .85em; color: rgba(255,255,255,.65); font-feature-settings: "tnum"; }
+.mediaris-next { padding-top: 6px; }
+.mediaris-wave { height: 48px; }
+.mediaris-buttons { spacing: 12px; }
+.mediaris-button { border-radius: 99px; padding: 10px; color: white; }
+.mediaris-small { padding: 5px; }
+.mediaris-button:hover, .mediaris-button:focus { background-color: rgba(255,255,255,.16); }
+.mediaris-play { padding: 15px; }
+.mediaris-volume { spacing: 10px; padding: 0 6px; }
+.mediaris-after { spacing: 4px; }
+.mediaris-head { font-weight: 700; font-size: .85em; color: rgba(255,255,255,.6); padding: 2px 4px 4px; }
+.mediaris-rowbutton { border-radius: 12px; padding: 7px 10px; }
+.mediaris-rowbutton:hover, .mediaris-rowbutton:focus { background-color: rgba(255,255,255,.13); }
+.mediaris-row { spacing: 10px; }
+.mediaris-rowname { font-weight: 600; }
+.mediaris-rownote { max-width: 130px; font-size: .88em; color: rgba(255,255,255,.6); }
+.mediaris-logobutton { border-radius: 14px; padding: 7px; background-color: rgba(255,255,255,.1); }
+.mediaris-logobutton:hover, .mediaris-logobutton:focus { background-color: rgba(255,255,255,.24); }
+.mediaris-logo { width: 48px; height: 32px; background-size: contain; background-position: center; }
+.mediaris-foot { spacing: 6px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.12); }
+.mediaris-footin { spacing: 3px; }
+.mediaris-footname { font-size: .78em; font-weight: 600; }
+.mediaris-footbutton { border-radius: 14px; padding: 8px 4px; color: rgba(255,255,255,.85); }
+.mediaris-footbutton:hover, .mediaris-footbutton:focus { background-color: rgba(255,255,255,.15); }
+.mediaris-quit:hover, .mediaris-quit:focus { background-color: rgba(229,56,59,.85); color: white; }

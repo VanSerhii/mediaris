@@ -1,0 +1,8 @@
+[Unit]
+Description=Mediaris: scheduled TV recording %i
+
+[Service]
+Type=exec
+Environment=PYTHONPATH=/usr/share/mediaris
+ExecStart=/usr/bin/python3 -m mediaris.recorder %i
+TimeoutStopSec=30

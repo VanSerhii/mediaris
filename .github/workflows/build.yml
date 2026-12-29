@@ -1,0 +1,52 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - name: Install tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates python3 python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 python3-numpy python3-pil python3-mutagen python3-mpv ffmpeg xvfb xauth
+      - uses: actions/checkout@v4
+      - name: Test and build
+        run: |
+          python3 tests/test_updates.py
+          python3 tests/test_languages.py
+          python3 tools/strings.py
+          packaging/build_deb.sh
+          apt-get install -y ./build/mediaris_*_all.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: build/*.deb
+  # Метка v1.0 становится выпуском. Программа ищет обновления именно там, поэтому имя файла и версия должны совпадать с меткой.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: deb
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: deb
+          path: out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=${TAG#v}
+          test "$(dpkg-deb -f out/*.deb Version)" = "1:$version"
+          { echo "## Что нового"; awk -v v="## $version" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md; } > notes.md
+          cp mediaris/remote.apk out/mediaris-remote.apk
+          gh release create "$TAG" out/mediaris_${version}_all.deb out/mediaris-remote.apk --title "Mediaris $version" --notes-file notes.md --latest

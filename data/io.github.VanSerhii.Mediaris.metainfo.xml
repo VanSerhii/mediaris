@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.VanSerhii.Mediaris</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Mediaris</name>
+  <summary>Music, video, IPTV and radio in one app</summary>
+  <summary xml:lang="ru">Музыка, видео, IPTV и радио в одной программе</summary>
+  <summary xml:lang="uk">Музика, відео, IPTV і радіо в одній програмі</summary>
+  <summary xml:lang="de">Musik, Video, IPTV und Internetradio in einem Programm</summary>
+  <summary xml:lang="es">Música, vídeo, IPTV y radio en un solo programa</summary>
+  <summary xml:lang="fr">Musique, vidéo, IPTV et radio dans un seul programme</summary>
+  <summary xml:lang="it">Musica, video, IPTV e radio in un solo programma</summary>
+  <summary xml:lang="pl">Muzyka, wideo, IPTV i radio w jednym programie</summary>
+  <summary xml:lang="pt">Música, vídeo, IPTV e rádio em um só programa</summary>
+  <summary xml:lang="tr">Müzik, video, IPTV ve radyo tek programda</summary>
+  <developer id="io.github.vanserhii"><name>VanSerhii</name></developer>
+  <description>
+    <p>A media center for GNOME: a music library with a live spectrum, films and series that resume where you stopped, IPTV with a programme guide, archive and recording, and internet radio.</p>
+    <p xml:lang="ru">Медиакомбайн для GNOME: музыка с живым спектром, фильмы и сериалы с того места, где вы остановились, IPTV с программой передач, архивом и записью, интернет-радио.</p>
+    <p xml:lang="uk">Медіакомбайн для GNOME: музика з живим спектром, фільми та серіали з того місця, де ви зупинилися, IPTV з програмою передач, архівом і записом, інтернет-радіо.</p>
+    <p xml:lang="de">Mediacenter für GNOME: Musik mit lebendigem Spektrum, Filme und Serien ab der letzten Stelle, IPTV mit Programm, Archiv und Aufnahme, Internetradio.</p>
+    <p xml:lang="es">Centro multimedia para GNOME: música con espectro vivo, películas y series desde donde las dejaste, IPTV con guía, archivo y grabación, radio por internet.</p>
+    <p xml:lang="fr">Centre multimédia pour GNOME : musique avec spectre vivant, films et séries repris où vous étiez, IPTV avec programme, archive et enregistrement, radio internet.</p>
+    <p xml:lang="it">Centro multimediale per GNOME: musica con spettro vivo, film e serie dal punto in cui eri, IPTV con guida, archivio e registrazione, radio internet.</p>
+    <p xml:lang="pl">Centrum multimedialne dla GNOME: muzyka z żywym widmem, filmy i seriale od miejsca zatrzymania, IPTV z programem, archiwum i nagrywaniem, radio internetowe.</p>
+    <p xml:lang="pt">Central de mídia para o GNOME: música com espectro vivo, filmes e séries de onde você parou, IPTV com programação, arquivo e gravação, rádio pela internet.</p>
+    <p xml:lang="tr">GNOME için medya merkezi: canlı spektrumlu müzik, kaldığı yerden film ve diziler, yayın akışlı, arşivli ve kayıtlı IPTV, internet radyosu.</p>
+  </description>
+  <launchable type="desktop-id">io.github.VanSerhii.Mediaris.desktop</launchable>
+  <url type="homepage">https://github.com/VanSerhii/mediaris</url>
+  <url type="bugtracker">https://github.com/VanSerhii/mediaris/issues</url>
+  <screenshots>
+    <screenshot type="default"><image>https://raw.githubusercontent.com/VanSerhii/mediaris/main/docs/images/hero-en.webp</image></screenshot>
+    <screenshot><image>https://raw.githubusercontent.com/VanSerhii/mediaris/main/docs/images/music-en.webp</image></screenshot>
+    <screenshot><image>https://raw.githubusercontent.com/VanSerhii/mediaris/main/docs/images/tv-en.webp</image></screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0" date="2026-12-29"/>
+  </releases>
+</component>

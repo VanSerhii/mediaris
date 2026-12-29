@@ -1,0 +1,84 @@
+[Desktop Entry]
+Type=Application
+Name=Mediaris
+GenericName=Media Center
+GenericName[ru]=Медиакомбайн
+GenericName[de]=Mediacenter
+GenericName[es]=Centro multimedia
+GenericName[fr]=Centre multimédia
+GenericName[it]=Centro multimediale
+GenericName[pl]=Centrum multimedialne
+GenericName[pt]=Central de mídia
+GenericName[tr]=Medya merkezi
+GenericName[uk]=Медіакомбайн
+Comment=Music, video, IPTV and internet radio in one app
+Comment[ru]=Музыка, видео, IPTV и радио в одной программе
+Comment[de]=Musik, Video, IPTV und Internetradio in einem Programm
+Comment[es]=Música, vídeo, IPTV y radio en un solo programa
+Comment[fr]=Musique, vidéo, IPTV et radio dans un seul programme
+Comment[it]=Musica, video, IPTV e radio in un solo programma
+Comment[pl]=Muzyka, wideo, IPTV i radio w jednym programie
+Comment[pt]=Música, vídeo, IPTV e rádio em um só programa
+Comment[tr]=Müzik, video, IPTV ve radyo tek programda
+Comment[uk]=Музика, відео, IPTV і радіо в одній програмі
+Exec=mediaris %U
+Icon=io.github.VanSerhii.Mediaris
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.VanSerhii.Mediaris
+Categories=AudioVideo;Audio;Video;Player;TV;GTK;
+Keywords=music;video;tv;iptv;radio;player;m3u;музыка;видео;телевидение;радио;плеер;
+MimeType=audio/mpeg;audio/flac;audio/x-flac;audio/ogg;audio/x-vorbis+ogg;audio/opus;audio/x-opus+ogg;audio/mp4;audio/x-m4a;audio/aac;audio/x-wav;audio/wav;audio/x-ms-wma;audio/x-ape;audio/x-wavpack;audio/x-aiff;audio/x-matroska;video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/avi;video/quicktime;video/mpeg;video/mp2t;video/x-flv;video/x-ms-wmv;video/ogg;video/x-ogm+ogg;video/3gpp;video/x-m4v;audio/x-mpegurl;application/vnd.apple.mpegurl;inode/directory;
+Actions=couch;lampa;toggle;next;
+
+[Desktop Action toggle]
+Name=Play or pause
+Name[ru]=Играть или пауза
+Name[de]=Abspielen oder Pause
+Name[es]=Reproducir o pausar
+Name[fr]=Lecture ou pause
+Name[it]=Riproduci o pausa
+Name[pl]=Odtwórz lub wstrzymaj
+Name[pt]=Reproduzir ou pausar
+Name[tr]=Oynat veya duraklat
+Name[uk]=Грати або пауза
+Exec=gapplication action io.github.VanSerhii.Mediaris toggle
+
+[Desktop Action next]
+Name=Next
+Name[ru]=Следующее
+Name[de]=Nächstes
+Name[es]=Siguiente
+Name[fr]=Suivant
+Name[it]=Successivo
+Name[pl]=Następne
+Name[pt]=Próximo
+Name[tr]=Sonraki
+Name[uk]=Наступне
+Exec=gapplication action io.github.VanSerhii.Mediaris next
+
+[Desktop Action lampa]
+Name=Lampa window
+Name[ru]=Окно Lampa
+Name[de]=Lampa-Fenster
+Name[es]=Ventana de Lampa
+Name[fr]=Fenêtre Lampa
+Name[it]=Finestra Lampa
+Name[pl]=Okno Lampa
+Name[pt]=Janela da Lampa
+Name[tr]=Lampa penceresi
+Name[uk]=Вікно Lampa
+Exec=mediaris --lampa
+
+[Desktop Action couch]
+Name=Couch mode
+Name[ru]=Режим «с дивана»
+Name[de]=Sofa-Modus
+Name[es]=Modo sofá
+Name[fr]=Mode canapé
+Name[it]=Modalità divano
+Name[pl]=Tryb kanapowy
+Name[pt]=Modo sofá
+Name[tr]=Koltuk modu
+Name[uk]=Режим «з дивана»
+Exec=mediaris --couch

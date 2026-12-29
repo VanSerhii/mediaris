@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>Mediaris</title>
+<style>
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body { background: radial-gradient(120% 70% at 50% 0, #2a1f66 0, #0d0d14 70%); background-color: #0d0d14; color: #fff; font: 17px/1.42 system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+main { max-width: 460px; min-height: 100%; margin: 0 auto; padding: 26px 22px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+#sky { position: relative; width: min(74vw, 300px, 42vh); aspect-ratio: 1; margin-top: 2vh; flex: none; }
+#sky i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #9b8cff; opacity: 0; animation: ring 3.3s linear infinite; }
+#sky i:nth-child(2) { animation-delay: -1.1s; } #sky i:nth-child(3) { animation-delay: -2.2s; }
+@keyframes ring { 0% { transform: scale(.28); opacity: 0; } 15% { opacity: .85; } 100% { transform: scale(1); opacity: 0; } }
+#sky.calm i { animation: none; opacity: .16; } #sky.calm i:nth-child(2) { transform: scale(.72); } #sky.calm i:nth-child(3) { transform: scale(.46); }
+#sky img { position: absolute; inset: 0; margin: auto; width: 34%; height: 34%; filter: drop-shadow(0 8px 26px rgba(124, 92, 255, .6)); }
+h1 { font-size: 25px; line-height: 1.22; font-weight: 780; }
+p { color: #c9c6dc; }
+.list { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+button { font: inherit; color: inherit; border: 0; background: #262338; border-radius: 18px; min-height: 56px; padding: 12px 18px; width: 100%; font-weight: 650; }
+button:active { transform: scale(.98); filter: brightness(1.2); }
+button.pc { display: grid; grid-template-columns: 44px 1fr 22px; gap: 14px; align-items: center; text-align: left; background: #6d5cff; animation: up .35s ease-out; }
+button.pc b { display: block; font-size: 19px; overflow-wrap: anywhere; } button.pc span { font-size: 14px; font-weight: 500; color: #e4dfff; }
+@keyframes up { from { transform: translateY(16px); opacity: 0; } }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; width: 100%; }
+.code { font-size: 62px; font-weight: 800; letter-spacing: .16em; margin-right: -.16em; font-variant-numeric: tabular-nums; }
+ol { text-align: left; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; width: 100%; counter-reset: n; }
+li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; color: #e6e4f2; counter-increment: n; }
+li::before { content: counter(n); width: 34px; height: 34px; border-radius: 50%; background: #3a3366; display: grid; place-items: center; font-weight: 750; }
+form { display: flex; gap: 10px; width: 100%; } form button { width: 92px; flex: none; }
+input { flex: 1; min-width: 0; font: inherit; color: #fff; background: #1c1a2a; border: 1px solid #45405f; border-radius: 18px; padding: 0 16px; min-height: 56px; user-select: text; -webkit-user-select: text; }
+input::placeholder { color: #a09cb8; }
+.main { background: #6d5cff; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div id="sky"><i></i><i></i><i></i><img src="icon.png" alt=""></div>
+  <h1 id="title" role="status"></h1>
+  <p id="note"></p>
+  <div class="code" id="code" hidden></div>
+  <div class="list" id="list"></div>
+  <ol id="help" hidden></ol>
+  <button id="again" class="main" hidden></button>
+  <form id="hand" hidden><input id="host" inputmode="decimal" autocomplete="off" maxlength="60"><button id="go"></button></form>
+</main>
+<script>
+// слова: ищу, подсказка, найдено, выберите, сравните число, нажмите разрешить, отказ, время вышло, занято, пропала связь, не нашлось, шаг 1, шаг 2, шаг 3, ещё раз, адрес, подключить, отмена, ищу прежний
+const ALL = {
+ ru: ['Ищу компьютер…', 'Телефон и компьютер должны быть в одной сети Wi-Fi', 'Компьютер найден', 'Нажмите на него, чтобы подключить пульт', 'Сравните число', 'На компьютере появилось такое же число. Нажмите там «Разрешить».', 'На компьютере отказали', 'Время вышло. Попробуйте ещё раз', 'Компьютер занят. Подождите полминуты и попробуйте снова', 'Компьютер не отвечает', 'Компьютер не нашёлся', 'Откройте Mediaris на компьютере.', 'Нажмите значок телефона внизу боковой панели: пульт включится.', 'Проверьте, что телефон подключён к тому же Wi-Fi, а не к мобильному интернету.', 'Искать ещё раз', 'Адрес, например 192.168.1.20', 'Найти', 'Отмена', 'Подключаюсь: '],
+ en: ['Looking for the computer…', 'The phone and the computer must be on the same Wi-Fi', 'Computer found', 'Tap it to connect the remote', 'Compare the number', 'The same number is on the computer. Press “Allow” there.', 'The computer refused', 'Time is up. Try again', 'The computer is busy. Wait half a minute and try again', 'The computer does not answer', 'No computer found', 'Open Mediaris on the computer.', 'Press the phone icon at the bottom of the sidebar: this turns the remote on.', 'Check that the phone is on the same Wi-Fi, not on mobile data.', 'Search again', 'Address, such as 192.168.1.20', 'Find', 'Cancel', 'Connecting: '],
+ uk: ['Шукаю комп’ютер…', 'Телефон і комп’ютер мають бути в одній мережі Wi-Fi', 'Комп’ютер знайдено', 'Натисніть на нього, щоб підключити пульт', 'Порівняйте число', 'На комп’ютері з’явилося таке саме число. Натисніть там «Дозволити».', 'На комп’ютері відмовили', 'Час вийшов. Спробуйте ще раз', 'Комп’ютер зайнятий. Зачекайте пів хвилини і спробуйте знову', 'Комп’ютер не відповідає', 'Комп’ютер не знайшовся', 'Відкрийте Mediaris на комп’ютері.', 'Натисніть значок телефона внизу бічної панелі: пульт увімкнеться.', 'Перевірте, що телефон у тому самому Wi-Fi, а не в мобільному інтернеті.', 'Шукати ще раз', 'Адреса, наприклад 192.168.1.20', 'Знайти', 'Скасувати', 'Підключаюся: '],
+ de: ['Computer wird gesucht…', 'Telefon und Computer müssen im selben WLAN sein', 'Computer gefunden', 'Antippen, um die Fernbedienung zu verbinden', 'Zahl vergleichen', 'Am Computer steht dieselbe Zahl. Drücken Sie dort „Erlauben“.', 'Am Computer abgelehnt', 'Zeit abgelaufen. Bitte noch einmal versuchen', 'Der Computer ist beschäftigt. Bitte in einer halben Minute noch einmal', 'Der Computer antwortet nicht', 'Kein Computer gefunden', 'Öffnen Sie Mediaris am Computer.', 'Drücken Sie unten in der Seitenleiste das Telefonsymbol: Die Fernbedienung wird eingeschaltet.', 'Prüfen Sie, ob das Telefon im selben WLAN ist und nicht mobile Daten nutzt.', 'Noch einmal suchen', 'Adresse, z. B. 192.168.1.20', 'Suchen', 'Abbrechen', 'Verbinde: '],
+ es: ['Buscando el ordenador…', 'El teléfono y el ordenador deben estar en la misma red Wi-Fi', 'Ordenador encontrado', 'Tócalo para conectar el mando', 'Compara el número', 'En el ordenador aparece el mismo número. Pulsa allí «Permitir».', 'El ordenador lo ha rechazado', 'Se acabó el tiempo. Inténtalo de nuevo', 'El ordenador está ocupado. Espera medio minuto e inténtalo de nuevo', 'El ordenador no responde', 'No se encontró el ordenador', 'Abre Mediaris en el ordenador.', 'Pulsa el icono del teléfono abajo en la barra lateral: así se activa el mando.', 'Comprueba que el teléfono usa el mismo Wi-Fi y no los datos móviles.', 'Buscar otra vez', 'Dirección, por ejemplo 192.168.1.20', 'Buscar', 'Cancelar', 'Conectando: '],
+ fr: ['Recherche de l’ordinateur…', 'Le téléphone et l’ordinateur doivent être sur le même Wi-Fi', 'Ordinateur trouvé', 'Touchez-le pour connecter la télécommande', 'Comparez le nombre', 'Le même nombre est affiché sur l’ordinateur. Appuyez-y sur « Autoriser ».', 'Refusé sur l’ordinateur', 'Temps écoulé. Réessayez', 'L’ordinateur est occupé. Réessayez dans une demi-minute', 'L’ordinateur ne répond pas', 'Aucun ordinateur trouvé', 'Ouvrez Mediaris sur l’ordinateur.', 'Appuyez sur l’icône du téléphone en bas de la barre latérale : la télécommande s’active.', 'Vérifiez que le téléphone utilise le même Wi-Fi et non les données mobiles.', 'Chercher encore', 'Adresse, par exemple 192.168.1.20', 'Chercher', 'Annuler', 'Connexion : '],
+ it: ['Cerco il computer…', 'Telefono e computer devono essere sulla stessa rete Wi-Fi', 'Computer trovato', 'Toccalo per collegare il telecomando', 'Confronta il numero', 'Sul computer c’è lo stesso numero. Premi lì «Consenti».', 'Rifiutato sul computer', 'Tempo scaduto. Riprova', 'Il computer è occupato. Riprova tra mezzo minuto', 'Il computer non risponde', 'Computer non trovato', 'Apri Mediaris sul computer.', 'Premi l’icona del telefono in basso nella barra laterale: il telecomando si attiva.', 'Controlla che il telefono usi lo stesso Wi-Fi e non i dati mobili.', 'Cerca ancora', 'Indirizzo, ad esempio 192.168.1.20', 'Cerca', 'Annulla', 'Mi collego: '],
+ pl: ['Szukam komputera…', 'Telefon i komputer muszą być w tej samej sieci Wi-Fi', 'Znaleziono komputer', 'Dotknij go, aby połączyć pilota', 'Porównaj liczbę', 'Na komputerze widać tę samą liczbę. Naciśnij tam „Zezwól”.', 'Na komputerze odmówiono', 'Czas minął. Spróbuj ponownie', 'Komputer jest zajęty. Poczekaj pół minuty i spróbuj ponownie', 'Komputer nie odpowiada', 'Nie znaleziono komputera', 'Otwórz Mediaris na komputerze.', 'Naciśnij ikonę telefonu na dole panelu bocznego: pilot się włączy.', 'Sprawdź, czy telefon jest w tej samej sieci Wi-Fi, a nie w internecie mobilnym.', 'Szukaj ponownie', 'Adres, na przykład 192.168.1.20', 'Szukaj', 'Anuluj', 'Łączę: '],
+ pt: ['Procurando o computador…', 'O telefone e o computador precisam estar no mesmo Wi-Fi', 'Computador encontrado', 'Toque nele para conectar o controle', 'Compare o número', 'O mesmo número está no computador. Clique lá em “Permitir”.', 'Recusado no computador', 'O tempo acabou. Tente de novo', 'O computador está ocupado. Espere meio minuto e tente de novo', 'O computador não responde', 'Nenhum computador encontrado', 'Abra o Mediaris no computador.', 'Clique no ícone do telefone embaixo na barra lateral: o controle será ligado.', 'Verifique se o telefone está no mesmo Wi-Fi e não nos dados móveis.', 'Procurar de novo', 'Endereço, por exemplo 192.168.1.20', 'Procurar', 'Cancelar', 'Conectando: '],
+ tr: ['Bilgisayar aranıyor…', 'Telefon ve bilgisayar aynı Wi-Fi ağında olmalı', 'Bilgisayar bulundu', 'Kumandayı bağlamak için dokunun', 'Sayıyı karşılaştırın', 'Bilgisayarda aynı sayı var. Orada “İzin ver” düğmesine basın.', 'Bilgisayarda reddedildi', 'Süre doldu. Yeniden deneyin', 'Bilgisayar meşgul. Yarım dakika bekleyip yeniden deneyin', 'Bilgisayar yanıt vermiyor', 'Bilgisayar bulunamadı', 'Bilgisayarda Mediaris’i açın.', 'Kenar çubuğunun altındaki telefon simgesine basın: kumanda açılır.', 'Telefonun mobil veride değil, aynı Wi-Fi ağında olduğunu denetleyin.', 'Yeniden ara', 'Adres, örneğin 192.168.1.20', 'Bul', 'Vazgeç', 'Bağlanıyor: '],
+};
+const tongue = (navigator.language || 'en').slice(0, 2), W = ALL[tongue] || ALL.en, $ = id => document.getElementById(id), app = window.MediarisApp;
+document.documentElement.lang = ALL[tongue] ? tongue : 'en';
+const PC = '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>', NEXT = '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
+let had = {}, asking = false;
+function say(title, note, part) {
+  $('title').textContent = title; $('note').textContent = note || ''; $('note').hidden = !note;
+  part = part || {};
+  $('sky').className = part.busy ? '' : 'calm';
+  $('code').hidden = !part.code; $('code').textContent = part.code || '';
+  $('list').hidden = !part.list; $('help').hidden = !part.help; $('hand').hidden = !part.help;
+  $('again').hidden = !part.again; $('again').textContent = part.again || '';
+}
+function search(first) {
+  had = {}; asking = false; $('list').textContent = '';
+  const old = first && app.name();
+  say(old ? W[18] + old : W[0], W[1], { busy: 1 });
+  app.find(!!first);
+}
+function found(o) {
+  if (asking || had[o.id]) return;
+  had[o.id] = o;
+  const b = document.createElement('button'), text = document.createElement('div'), name = document.createElement('b'), note = document.createElement('span'), a = document.createElement('div'), c = document.createElement('div');
+  b.className = 'pc'; a.innerHTML = PC; c.innerHTML = NEXT; name.textContent = o.name; note.textContent = 'Mediaris ' + o.version + ' · ' + o.host; text.append(name, note); b.append(a, text, c);
+  b.addEventListener('click', () => { asking = true; say(W[18] + o.name, '', { busy: 1 }); app.pair(o.host, o.port); });
+  $('list').append(b);
+  say(W[2], W[3], { list: 1, busy: 1 });
+}
+function over() {
+  if (asking) return;
+  if (Object.keys(had).length) return say(W[2], W[3], { list: 1, again: W[14] });
+  say(W[10], '', { help: 1, again: W[14] });
+}
+function asked(o) {
+  asking = true;
+  if (o.state === 'wait') return say(W[4], W[5], { busy: 1, code: o.code, again: W[17] });
+  if (o.state === 'yes') return;
+  say(({ no: W[6], late: W[7], busy: W[8] })[o.state] || W[9], '', { again: W[14] });
+}
+W.slice(11, 14).forEach(t => { const li = document.createElement('li'); li.textContent = t; $('help').append(li); });
+$('host').placeholder = '192.168.1.20'; $('host').setAttribute('aria-label', W[15]); $('go').textContent = W[16];
+$('again').addEventListener('click', () => search(false));
+$('hand').addEventListener('submit', e => { e.preventDefault(); const t = $('host').value.trim().replace(/^https?:\/\//, '').replace(/[:/].*$/, ''); if (/^[\w.-]+$/.test(t)) { $('host').blur(); asking = false; say(W[0], '', { busy: 1 }); app.check(t); } });
+search(true);
+</script>
+</body>
+</html>
