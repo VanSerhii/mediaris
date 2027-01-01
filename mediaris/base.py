@@ -14,7 +14,7 @@ CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or f"{HOME}/.config", "m
 DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or f"{HOME}/.local/share", "mediaris")
 CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or f"{HOME}/.cache", "mediaris")
 SHARE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-USER_AGENT = "Mediaris/1.0"
+USER_AGENT = "Mediaris/1.01"
 
 AUDIO = set("mp3 flac ogg oga opus m4a m4b aac wav wma ape wv aiff aif alac mka dsf dff mpc tta ac3 dts".split())
 VIDEO = set("mkv mp4 avi mov webm m4v ts m2ts mts wmv flv mpg mpeg vob ogv 3gp divx rmvb asf mxf".split())
@@ -36,6 +36,7 @@ DEFAULTS = {
     "widget_title": True, "ui_scale": 1.0, "player_scale": 1.0, "preview_tv": True, "preview_video": True, "preview_sound": False, "preview_delay": 600, "preview_single": [],
     "client_id": "", "net_quality": 0, "net_on": True, "net_search": True, "lampac_on": False, "lampac_quality": 0, "lampac_auto": True, "lampac_scout": True, "torrent_ok": False, "lampac_torrents": False, "lampac_first": "vkmovie", "hero_from": ["film", "vk", "rutube"], "lampac_hidden": ["aladin"], "later_tell": True, "subs_key": "", "subs_user": "", "skip_net": True, "couch": False, "couch_start": False, "phone": False, "phone_key": "", "phone_port": 8765, "hall_theme": "app", "hall_hero": "big", "hall_cards": 150, "hall_names": True, "hall_digits": True, "hall_round": 12, "hall_order": [], "hall_hidden": [], "hall_rows": [], "hall_tiles": ["*"], "speech_on": True,
     "catalog_key": "", "side_mode": "full", "side_last": "full", "side_color": "window", "side_clear": 65, "side_own": "#5b2a86", "open_music": "compact", "open_video": "compact",
+    "saver_off": [], "saver_change": 60, "saver_auto": 0, "saver_title": "start", "saver_tones": "cover",
     "thrift": "auto", "osc": "float", "osc_spot": [0.5, 1], "mini_video": 0, "mini_audio": [],
     "audio_device": "auto", "audio_channels": "auto-safe", "pass_on": False, "pass_codecs": ["auto"], "airplay": False, "lampa_books": True, "side_lampa": False, "server_poster": True, "trailers": True, "trailer_sound": False, "client_player": "app", "film_player": "app", "voice_answer": "voice", "voice_id": 7, "voice_loud": 100, "voice_on": True, "pod_country": "", "pod_apple": True, "pod_fyyd": False, "pod_hours": 3, "pod_bell": True, "pod_auto": 0, "pod_erase": True, "pod_speed": 1.0, "pod_back": 15, "pod_ahead": 30, "pod_next": True, "pod_even": True, "pod_on": True, "voice_keep": False, "home_find": True, "brain": "off", "brain_url": "", "brain_model": "", "taste_like": [], "taste_ban": [], "taste_on": True, "advised": {}, "epg_days": [7, 8], "images_limit": 500, "lampa_window": True, "terms": 0, "client_zoom": 1.0, "client_width": 1280, "client_height": 800, "client_max": False, "scale_base": 0, "player_base": 1.0, "check_updates": True, "checked_at": 0, "home_order": [], "home_hidden": [], "archive_modes": {},
 }

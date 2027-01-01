@@ -129,7 +129,7 @@ class Window(Dialogs, Adw.ApplicationWindow):
         s = app.settings
         Adw.ApplicationWindow.__init__(self, application=app, title="Mediaris", default_width=s["width"],
                                        default_height=s["height"], css_classes=["background", "mx"])
-        self.app, self.colors = app, None
+        self.app, self.colors, self.saver = app, None, None
         app.window = self
         self.set_size_request(380, 320)
         self.letters = 1.0
@@ -187,6 +187,7 @@ class Window(Dialogs, Adw.ApplicationWindow):
         keys = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
         keys.connect("key-pressed", self._key)
         self.add_controller(keys)
+        GLib.timeout_add_seconds(5, self._watch_saver)
         self.touched = time.monotonic()
         moves = Gtk.EventControllerMotion(propagation_phase=Gtk.PropagationPhase.CAPTURE)
         moves.connect("motion", self._moved)
@@ -1154,6 +1155,18 @@ class Window(Dialogs, Adw.ApplicationWindow):
         elif [w, h] != s["mini_audio"]:
             s["mini_audio"] = [w, h]
 
+    def toggle_saver(self):
+        """Скринсейвер: живые картины под музыку."""
+        from . import saver
+        if self.app.player.current and not self.app.player.has_video:
+            saver.launch(self)
+
+    def _watch_saver(self):
+        if not self.app.settings["saver_auto"]:
+            return True
+        from . import saver
+        return saver.watch(self)
+
     def toggle_mini(self):
         """Маленькое окно поверх работы. Поверх других окон его держит виджет GNOME."""
         d, m = self.deck, self.app.player.current
@@ -1469,7 +1482,7 @@ class Window(Dialogs, Adw.ApplicationWindow):
             or focus is not None and not big
         live = p.current.kind == "channel"
         keys = {Gdk.KEY_m: lambda: p.set_mute(not self.app.settings["muted"]), Gdk.KEY_f: self.toggle_fullscreen,
-                Gdk.KEY_i: self.toggle_mini, Gdk.KEY_h: self.love, Gdk.KEY_e: self.show_sound}
+                Gdk.KEY_i: self.toggle_mini, Gdk.KEY_h: self.love, Gdk.KEY_e: self.show_sound, Gdk.KEY_v: self.toggle_saver}
         if not isinstance(focus, (Gtk.Button, Gtk.Switch)) or big:
             keys[Gdk.KEY_space] = lambda: (p.toggle(), self.stage.wake())
             keys[Gdk.KEY_k] = p.toggle

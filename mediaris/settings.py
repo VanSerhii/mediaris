@@ -16,7 +16,7 @@ TOPICS = [("applications-graphics-symbolic", "Вид", ("#7c5cff", "#c06bff"), 0
           ("emblem-system-symbolic", "Система", ("#5b6478", "#8b97ad"), 0), ("audio-input-microphone-symbolic", "Голосовое управление", ("#c2307f", "#ff8a5c"), 0), ("input-gaming-symbolic", "С дивана", ("#5b46d6", "#d65bb0"), 0), ("mx-pip-symbolic", "Виджет", ("#12a3a3", "#3fd0b0"), 0),
           ("application-certificate-symbolic", "Код и лицензии", ("#0e7490", "#3ddbc0"), 0),
           ("folder-symbolic", "Медиатека", ("#ff4f81", "#ff8f6b"), 1), ("mx-film-symbolic", "Видео", ("#3b6dff", "#35c0ff"), 1), ("audio-speakers-symbolic", "Звук", ("#e0457b", "#a24dff"), 1),
-          ("mx-tv-symbolic", "ТВ", ("#0f9f75", "#6fd06a"), 1), ("mx-podcast-symbolic", "Подкасты", ("#8b35e0", "#ec5fa8"), 1), ("view-reveal-symbolic", "Предпросмотр", ("#e07b1a", "#ffb84d"), 1),
+          ("mx-saver-symbolic", "Скринсейвер", ("#4a2bd6", "#ff3d9a"), 1), ("mx-tv-symbolic", "ТВ", ("#0f9f75", "#6fd06a"), 1), ("mx-podcast-symbolic", "Подкасты", ("#8b35e0", "#ec5fa8"), 1), ("view-reveal-symbolic", "Предпросмотр", ("#e07b1a", "#ffb84d"), 1),
           ("mx-network-symbolic", "Сеть", ("#4b57d6", "#8a7bff"), 2), ("mx-lampa-symbolic", "Lampa", ("#d98a00", "#ffc83d"), 2)]
 GROUPS = ("Приложение", "Просмотр", "Онлайн")
 WHITE = rgba("#ffffff")
@@ -127,7 +127,7 @@ class Board(Lively):
         big, lines, scene = {
             "applications-graphics-symbolic": self.look, "sidebar-show-symbolic": self.panel, "emblem-system-symbolic": self.system, "audio-input-microphone-symbolic": self.speech, "mx-podcast-symbolic": self.podcasts, "input-gaming-symbolic": self.couch, "mx-pip-symbolic": self.widget, "folder-symbolic": self.library,
             "mx-film-symbolic": self.video, "audio-speakers-symbolic": self.sound, "mx-tv-symbolic": self.tv, "view-reveal-symbolic": self.peek,
-            "mx-network-symbolic": self.net, "mx-lampa-symbolic": self.lampa, "application-certificate-symbolic": self.legal}[self.key]()
+            "mx-network-symbolic": self.net, "mx-lampa-symbolic": self.lampa, "mx-saver-symbolic": self.saver, "application-certificate-symbolic": self.legal}[self.key]()
         tight = w < 500
         room = w - 44 if tight else w * .45 - 26
         many = 1 if tight else 2
@@ -431,6 +431,28 @@ class Board(Lively):
             p.path([tip, (tip[0], tip[1] + 24), (tip[0] + 6, tip[1] + 18), (tip[0] + 15, tip[1] + 17)], rgba("#101014"), 1.5, True, lambda: p.box(tip[0] - 2, tip[1] - 2, 30, 34, WHITE))
         delay = {300: _("Почти сразу"), 600: _("Чуть подождать"), 1200: _("Через секунду")}.get(s["preview_delay"], "")
         return _("Включён") if on else _("Выключен"), [", ".join(on) if on else _("Плитки стоят спокойно"), delay if on else "", (_("Со звуком") if s["preview_sound"] else _("Без звука")) if on else ""], scene
+
+    def saver(self):
+        from . import light
+        from .saver import chosen, picture
+        s, on = self.app.settings, chosen(self.app.settings)
+        if "pictures" not in self.more:
+            self.more["pictures"] = {n: picture(n) for n in light.SCENES}
+
+        def scene(p, x, w, h):
+            shown = (on * 3)[:3]
+            wide = min(w * .5, 210)
+            tall = wide * .58
+            for i, name in ((0, shown[0]), (2, shown[2]), (1, shown[1])):  # средняя картина впереди
+                k = 1.0 if i == 1 else .8
+                cw, ch = wide * k, tall * k
+                cx = x + w / 2 + (i - 1) * wide * .56 * self.grow - cw / 2
+                p.shadow(cx, (h - ch) / 2, cw, ch, 12, rgba("#000000", .45), 4, 18)
+                p.snap.push_rounded_clip(rounded(cx, (h - ch) / 2, cw, ch, 12))
+                p.snap.append_texture(self.more["pictures"][name], rect(cx, (h - ch) / 2, cw, ch))
+                p.snap.pop()
+        auto = f"{_('Включается сам')}: {number(s['saver_auto'])} {_('мин')}" if s["saver_auto"] else _("Включается кнопкой в плеере")
+        return f"{_('Картин')}: {len(on)}", [auto, _("Цвета с обложки песни") if s["saver_tones"] == "cover" else _("У каждой картины свои цвета")], scene
 
     def net(self):
         hub = self.app.hub

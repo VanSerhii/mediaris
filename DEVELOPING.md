@@ -36,6 +36,7 @@ MEDIARIS_KEY=ключ.jks MEDIARIS_KEY_PASS=пароль tools/build_remote.sh
 | `engine.py`, `videoview.py` | проигрыватель и кадры libmpv в GTK |
 | `iptv.py`, `tv.py`, `archive.py`, `recorder.py` | каналы, программа, архив, запись |
 | `analyze.py`, `visuals.py` | спектр и собственные виджеты |
+| `saver.py`, `light/` | скринсейвер: окно и движок сцен на GLSL (OpenGL 3.3 / GLES 3) |
 | `podcasts.py`, `podpage.py`, `bookpage.py` | подкасты и аудиокниги |
 | `phone.py`, `phone.html`, `remote/` | пульт с телефона |
 | `window.py`, `home.py`, `pages.py`, `stage.py`, `nowplaying.py` | окно и разделы |

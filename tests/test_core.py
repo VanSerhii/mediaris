@@ -216,4 +216,16 @@ ok("источники: VK первым", vk.score > up.score and watch.Variant(
 lum = lambda c: sum(k * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for k, v in zip((.2126, .7152, .0722), c))
 ok("белое на кнопке читается", all(1.05 / (lum(art.under_white(c)) + .05) > 4.3 for c in ((.8, .7, .6), (1, 1, .3), (.3, .9, .9), (.1, .1, .1))))
 ok("ключ YouTube", servers.youtube("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1") == servers.youtube("https://youtu.be/dQw4w9WgXcQ") == "dQw4w9WgXcQ" and servers.youtube("https://vimeo.com/1") == "")
+from mediaris import light as LI, saver as SA
+import numpy as NP
+ear = LI.Ear(1); quiet = NP.full(48, .1, NP.float32); hit = quiet.copy(); hit[:8] = .9
+for i in range(600): ear.hear(hit if i % 30 < 4 else quiet, 1 / 60)
+ok("скринсейвер: удары музыки", 18 <= round(ear.goal) <= 21, ear.goal)
+for i in range(600): ear.hear(hit if i % 6 < 3 else quiet, 1 / 60)
+ok("скринсейвер: не чаще трёх вспышек в секунду", ear.goal <= 51, ear.goal)
+for i in range(300): ear.hear(NP.zeros(48, NP.float32), 1 / 60)
+ok("скринсейвер: тишина", ear.loud < .01 and ear.beat < .01)
+tune = lambda c: [max(range(3), key=lambda i: t[i]) for t in SA.tones(c, "fluid")]
+ok("скринсейвер: цвета обложки", tune(["#ff6a3d"])[0] == 0 and len({tuple(t) for t in SA.tones(["#ff6a3d", "#ff6b3e", "#ff6c3f"], "fluid")}) == 3 and SA.tones(["#808080"], "fluid") == SA.tones(None, "fluid"))
+ok("скринсейвер: выбор картин", SA.chosen({"saver_off": ["fluid"]}) == list(LI.SCENES[1:]) and len(SA.chosen({"saver_off": list(LI.SCENES)})) == 9 and all(os.path.exists(os.path.join(LI.HERE, n + ".jpg")) for n in LI.SCENES))
 print(f"ИТОГ: {good} из {good + bad}"); sys.exit(bool(bad))

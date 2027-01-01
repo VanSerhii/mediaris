@@ -378,3 +378,14 @@ window button.pill.mx-podpill:hover { background: alpha(#fff, .28); }
 .mx-licence { font-size: .84em; font-weight: 650; padding: 3px 11px; border-radius: 99px; background: alpha(var(--accent-bg-color), .2); }
 .mx-paper { font-family: monospace; font-size: .92em; }
 .mx-code { font-size: 3.6em; font-weight: 800; letter-spacing: .18em; font-feature-settings: "tnum"; }
+
+/* скринсейвер */
+.mx-saver { background: #000; color: #fff; }
+.mx-saver-title { font-size: 34px; font-weight: 800; text-shadow: 0 2px 14px rgba(0,0,0,.75); }
+.mx-saver-note { font-size: 20px; font-weight: 500; opacity: .9; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+.mx-saver-strip { background: rgba(18,16,28,.78); border-radius: 99px; padding: 8px 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 8px 30px rgba(0,0,0,.45); }
+.mx-saver-name { font-size: 16px; font-weight: 700; }
+.mx-saver-try { background: rgba(12,10,20,.62); color: #fff; min-width: 40px; min-height: 40px; }
+.mx-saver-try:hover { background: var(--accent-bg-color); }
+.mx-saver-check { font-weight: 600; }
+.mx-saver-button { border-radius: 99px; }

@@ -181,7 +181,10 @@ class NowPlaying(Gtk.Overlay):
         self.menu = icon_button("view-more-symbolic", _("Действия"), lambda: menu_popover(self.menu, window.media_menu()),
                                 ["circular"])
         self.header.pack_end(self.menu)
+        self.saver = Gtk.Button(child=Adw.ButtonContent(icon_name="mx-saver-symbolic", label=_("Скринсейвер")), css_classes=["mx-saver-button"], tooltip_text=_("Живые картины под музыку во весь экран (V)"))
+        self.saver.connect("clicked", lambda *_a: window.toggle_saver())
         self.header.pack_end(icon_button("mx-pip-symbolic", _("Компактный вид (I)"), window.toggle_mini, ["circular"]))
+        self.header.pack_end(self.saver)
 
         self.visual = Visual(app.settings["visual"])
         self.visual.clock = window.play_clock
@@ -272,6 +275,7 @@ class NowPlaying(Gtk.Overlay):
         """Узкое окно: текст и очередь прячутся, остаётся главное."""
         self.right.set_visible(width > 900)
         self.volume.set_visible(width > 720)
+        self.saver.get_child().set_label(_("Скринсейвер") if width > 900 else "")
         GLib.idle_add(lambda: self._shape() and False)
 
     def media(self):

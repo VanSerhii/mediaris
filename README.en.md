@@ -43,6 +43,7 @@ sudo apt install ./mediaris_*_all.deb
 - Albums, artists, genres, playlists and mixes that update themselves.
 - Timed lyrics from an `.lrc` file, from tags or from lrclib.net.
 - Waveform and spectrum of every song, three visualisations.
+- Music-driven screensaver: nine full-screen scenes drawn by the graphics card.
 - Gapless playback, crossfade, ReplayGain.
 - Tag and cover editing.
 

@@ -50,6 +50,11 @@ PAGES = [
      [(("Большой экран", "The big screen"), [
          ("Щёлкните по обложке в нижней полосе. Кольцо вокруг неё - настоящий спектр песни: вверху бас, книзу всё более высокие звуки.", "Click the cover in the bottom bar. The ring around it is the real spectrum: bass on top, higher sounds further down."),
          ("Справа текст песни, очередь и сведения о файле. Слова подсвечиваются в такт, если есть файл .lrc или текст с временем.", "On the right: lyrics, the queue and file facts. Words follow the song when there is an .lrc file or timed lyrics.")]),
+      (("Скринсейвер", "Screensaver"), [
+         ("Кнопка «Скринсейвер» вверху большого экрана или клавиша V открывает живую картину. Их девять: живые краски, стекло, поле точек, шёлк, металл, галактика, тоннель, калейдоскоп и лава.", "The “Screensaver” button at the top of the big screen, or the V key, opens a living picture. There are nine: living paint, glass, field of points, silk, metal, galaxy, tunnel, kaleidoscope and lava."),
+         ("Стрелки ← → меняют картину, ↑ ↓ громкость, пробел ставит паузу. Мышь показывает панель с кнопками, щелчок или Esc закрывает.", "The ← → arrows change the picture, ↑ ↓ the volume, Space pauses. The mouse shows a panel with buttons; a click or Esc closes it."),
+         ("Какие картины показывать, как часто менять и включаться ли самому, решаете вы: «Настройки», раздел «Скринсейвер».", "Which pictures to show, how often to change them and whether to start by itself is up to you: Settings, “Screensaver”."),
+         ("Калейдоскоп и тоннель вспыхивают на ударах. Если вам нельзя смотреть на мигание, снимите с них отметку.", "The kaleidoscope and the tunnel flash on the beat. If flashing light is unsafe for you, untick them.")]),
       (("Плейлисты и подборки", "Playlists and mixes"), [
          ("Меню у строки песни: добавить в плейлист, следующей в очередь, в любимые.", "The menu of a song: add to a playlist, play next, add to favourites."), ("«Подборки» собираются сами: любимое, давно не звучало, ни разу не играло.", "Mixes build themselves: favourites, long unheard, never played."),
          ("Плейлист сохраняется как обычный файл M3U через меню «Действия».", "Save a playlist as an ordinary M3U file from its Actions menu.")]),

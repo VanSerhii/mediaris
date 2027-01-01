@@ -289,6 +289,8 @@ class Visual(Canvas):
 
     def _frame(self, _widget, clock):
         """Данные спектра идут 30 раз в секунду, чаще рисовать незачем: на экране 60-144 Гц это в 2-5 раз меньше работы."""
+        if getattr(self.get_root(), "saver", None):  # поверх скринсейвер: под ним рисовать незачем
+            return True
         now = clock.get_frame_time() / 1e6
         gap = now - self._last
         if 0 <= gap < (.062 if thrift() else .0315):
