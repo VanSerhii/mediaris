@@ -12,6 +12,8 @@
 
 **[Скачать](https://github.com/VanSerhii/mediaris/releases/latest)** · [Установка](#установка) · [Что нового](CHANGELOG.md) · [Видео на YouTube](https://www.youtube.com/@VanSerhii) · [English](README.en.md)
 
+<a href="https://youtu.be/rSj9frC_b9Q"><img src="docs/images/youtube-ru.webp" alt="Видео: Mediaris за 2 минуты" width="560"></a>
+
 </div>
 
 Mediaris открывает файлы с диска, списки каналов IPTV, интернет-радио, подкасты и библиотеки домашних серверов. Своих каналов, фильмов и плейлистов в программе нет: она показывает то, что подключили вы.

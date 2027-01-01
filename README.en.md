@@ -12,6 +12,10 @@ A player for music, video, TV, radio, podcasts and audiobooks on Ubuntu. GTK 4, 
 
 **[Download](https://github.com/VanSerhii/mediaris/releases/latest)** · [Installation](#installation) · [YouTube](https://www.youtube.com/@VanSerhii) · [Русский](README.md)
 
+<a href="https://youtu.be/rSj9frC_b9Q"><img src="docs/images/youtube-ru.webp" alt="Video: Mediaris in 2 minutes, in Russian" width="560"></a>
+
+The video is in Russian.
+
 </div>
 
 Mediaris opens files from your disk, IPTV channel lists, internet radio, podcasts and the libraries of your home servers. It comes with no channels, films or playlists of its own: it shows what you connect.
