@@ -167,6 +167,8 @@ Mediaris is only a player. You find and connect playlists, servers and sources y
 
 App menu → “Report a problem”: the report is prepared for you and can be read before sending. Or open an [issue](https://github.com/VanSerhii/mediaris/issues).
 
+If you find the program useful, star the repository or [tell me what is missing](https://github.com/VanSerhii/mediaris/issues).
+
 ## License
 
 [GPL-3.0](LICENSE), by [VanSerhii](https://github.com/VanSerhii), [YouTube channel](https://www.youtube.com/@VanSerhii). Additional terms on keeping the author's name: [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt). Modules and their licences are listed in the app: Settings → “Code and licences”.

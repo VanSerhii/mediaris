@@ -172,6 +172,8 @@ Mediaris - только проигрыватель. Плейлисты, серв
 
 Меню программы → «Сообщить о проблеме»: отчёт собирается сам, перед отправкой его можно прочитать. Или создайте обращение в [Issues](https://github.com/VanSerhii/mediaris/issues).
 
+Если программа пригодилась, поставьте звезду или [напишите, чего не хватает](https://github.com/VanSerhii/mediaris/issues).
+
 ## Лицензия
 
 [GPL-3.0](LICENSE), автор [VanSerhii](https://github.com/VanSerhii), [канал на YouTube](https://www.youtube.com/@VanSerhii). Дополнительные условия о сохранении имени автора: [ADDITIONAL-TERMS.txt](ADDITIONAL-TERMS.txt). Модули и их лицензии перечислены в программе: «Настройки» → «Код и лицензии».
