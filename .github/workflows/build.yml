@@ -47,7 +47,9 @@ jobs:
         run: |
           version=${TAG#v}
           test "$(dpkg-deb -f out/*.deb Version)" = "1:$version"
-          { echo "## Что нового"; awk -v v="## $version" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md; } > notes.md
+          # Оформленное описание выпуска лежит в docs/releases; если его нет, берём список из CHANGELOG
+          if [ -f "docs/releases/$version.md" ]; then cp "docs/releases/$version.md" notes.md; else
+          { echo "## Что нового"; awk -v v="## $version" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md; } > notes.md; fi
           cp mediaris/remote.apk out/mediaris-remote.apk
           files="out/mediaris_${version}_all.deb out/mediaris-remote.apk"
           # Выпуск мог быть уже создан на сайте вместе с меткой: тогда дополняем его файлами и описанием
