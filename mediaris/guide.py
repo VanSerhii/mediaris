@@ -68,7 +68,7 @@ PAGES = [
      [(("Режимы", "Modes"), [
          ("«Чёткий голос» поднимает речь, когда в фильме не разобрать диалоги.", "“Clear voice” lifts speech when film dialogue is hard to follow."), ("«Ночной режим» сближает тихое и громкое: взрывы не разбудят соседей.", "“Night mode” brings quiet and loud closer: explosions will not wake the neighbours."),
          ("«Одинаковая громкость каналов» убирает скачки между передачами и рекламой.", "“Even channel volume” removes jumps between programmes and ads."), ("Таймер сна плавно остановит всё через заданное время.", "The sleep timer fades everything out after a set time.")]),
-      (("Громкость", "Volume"), [("Полоса громкости общая с Ubuntu: меняете здесь - меняется в системе, и наоборот. Своя, отдельная громкость программы: «Настройки», раздел «Звук», «Одна громкость с системой».", "The volume slider is shared with Ubuntu: change it here and the system follows, and the other way round. For a separate app volume: Settings, “Sound”, “Same volume as the system”."),
+      (("Громкость", "Volume"), [("Полоса громкости меняет звук только в Mediaris и плавно. 100 % значит «как в системе», выше 100 % программа усиливает.", "The volume slider changes only the sound of Mediaris, and smoothly. 100 % means “as in the system”; above 100 % the app amplifies."),
          ("Выше 100 % включается усиление, полоса становится оранжевой. На тихих записях это помогает, на громких может хрипеть.", "Above 100 % is amplification and the slider turns orange. It helps quiet recordings; loud ones may distort.")])],
      ("Всё это действует только внутри Mediaris и не меняет звук других программ.", "All of this works only inside Mediaris and does not change other programs."), "sound"),
 

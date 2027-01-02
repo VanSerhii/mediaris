@@ -69,7 +69,7 @@ class Fader:
                 self.ghost = mpv.MPV(**{**dict(vo="null", vid="no", idle="yes", terminal=False, config=False, ytdl=False, audio_client_name="Mediaris", input_default_bindings=False, input_vo_keyboard=False,
                                                audio_display="no", osd_level=0, volume_max=150, audio_file_auto="no", sub_auto="no"), **self.options})
             g = self.ghost
-            for name in ("audio-device", "audio-channels", "replaygain", "volume", "mute", "af"):
+            for name in ("audio-device", "audio-channels", "replaygain", "volume", "af"):
                 g[name] = p.mpv[name] if name != "af" else p._af or ""
             headers = dict(m.headers)
             g["user-agent"] = headers.pop("User-Agent", "") or USER_AGENT
@@ -181,7 +181,7 @@ class Fader:
             return
         p, g = self.p, self.ghost
         try:
-            g["pause"], g["volume"], g["mute"] = bool(p.paused and not p.loading), p.loudness, p.settings["muted"] and not p.shared
+            g["pause"] = bool(p.paused and not p.loading)  # громкость обоим ведёт glide.py
         except (SystemError, RuntimeError):
             pass
 

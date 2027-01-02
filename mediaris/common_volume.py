@@ -1,4 +1,5 @@
-"""Одна громкость на двоих: полоса в программе и громкость Ubuntu показывают и меняют одно и то же.
+"""Одна громкость на двоих, по желанию: полоса в программе и громкость Ubuntu показывают и меняют одно и то же.
+Громкость выхода звуковая карта меняет ступенями, их бывает слышно, поэтому по умолчанию у программы своя (glide.py).
 До 100 % меняем громкость выхода в системе, а сама программа играет без ослабления. Выше 100 % усиливает уже программа."""
 import re
 import shutil
@@ -28,7 +29,7 @@ class Common:
     @property
     def fits(self):
         """Общая громкость имеет смысл, когда звук идёт через систему, а не мимо неё или нетронутым в ресивер."""
-        return self.app.settings["volume_common"] and not self.app.settings["audio_device"].startswith("alsa/") and not self.app.settings["pass_on"]
+        return self.app.settings["volume_system"] and not self.app.settings["audio_device"].startswith("alsa/") and not self.app.settings["pass_on"]
 
     def sink(self):
         name = self.app.settings["audio_device"]
@@ -80,7 +81,7 @@ class Common:
     close = stop
 
     def _setting(self, name, _value):
-        if name not in ("volume_common", "audio_device", "pass_on"):
+        if name not in ("volume_system", "audio_device", "pass_on"):
             return
         if not self.fits:
             was = self.alive

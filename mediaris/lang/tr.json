@@ -2586,8 +2586,6 @@
 "Слово звучит неправильно? Там же откройте «Произношение» и покажите, как надо: «замОк». Есть только в русской программе.": "Rusça bir sözcük yanlış mı okunuyor? Orada “Telaffuz”u açıp doğrusunu gösterin. Yalnızca program Rusça iken.",
 "Голос помощника выбирают в «Настройках», раздел «Голосовое управление»: пять женских и пять мужских. Скачивается один раз и работает без интернета. Русские ударения программа сверяет со словарём.": "Yardımcının sesi “Ayarlar”, “Sesli kontrol” bölümünden seçilir: beş kadın, beş erkek sesi. Bir kez indirilir ve internetsiz çalışır.",
 "Одна громкость с системой": "Sistemle aynı ses düzeyi",
-"Полоса в программе и громкость Ubuntu меняются вместе. Выключено - у программы своя громкость поверх системной": "Programdaki çubuk ve Ubuntu ses düzeyi birlikte değişir. Kapalı: programın sistemden ayrı kendi ses düzeyi olur",
-"Полоса громкости общая с Ubuntu: меняете здесь - меняется в системе, и наоборот. Своя, отдельная громкость программы: «Настройки», раздел «Звук», «Одна громкость с системой».": "Ses çubuğu Ubuntu ile ortaktır: burada değişince sistemde de değişir, tersi de geçerlidir. Programın ayrı ses düzeyi: “Ayarlar”, “Ses”, “Sistemle aynı ses düzeyi”.",
 "Яркая рамка показывает, где вы сейчас: стрелки двигают её, «ОК» нажимает. Тронете мышь - рамка уйдёт. На телевизоре удобнее с режимом «с дивана»: он крупнее.": "Parlak çerçeve nerede olduğunuzu gösterir: oklar taşır, OK basar. Fareye dokununca kaybolur. Televizyonda koltuk modu daha rahattır: daha büyüktür.",
 "Описания фильмов, фотографии и рецензии - из каталога TMDB. Трейлеры показывает проигрыватель YouTube, и на них действуют условия YouTube. Проект не связан с TMDB, YouTube и Google.": "Film açıklamaları, fotoğraflar ve eleştiriler TMDB kataloğundan gelir. Fragmanları YouTube oynatıcısı gösterir ve YouTube koşulları geçerlidir. Projenin TMDB, YouTube ve Google ile bağlantısı yoktur.",
 "Окна и язык программы": "Pencereler ve programlama dili",
@@ -2742,5 +2740,7 @@
 "Стекло": "Cam",
 "Поле точек": "Nokta alanı",
 "Калейдоскоп и тоннель вспыхивают на ударах. Если вам нельзя смотреть на мигание, снимите с них отметку.": "Kaleydoskop ve tünel vuruşlarda parlar. Yanıp sönen ışık sizin için tehlikeliyse işaretlerini kaldırın.",
-"Кнопка «Скринсейвер» вверху большого экрана или клавиша V открывает живую картину. Их девять: живые краски, стекло, поле точек, шёлк, металл, галактика, тоннель, калейдоскоп и лава.": "Büyük ekranın üstündeki “Ekran koruyucu” düğmesi veya V tuşu canlı bir görüntü açar. Dokuz tane var: canlı boyalar, cam, nokta alanı, ipek, metal, galaksi, tünel, kaleydoskop ve lav."
+"Кнопка «Скринсейвер» вверху большого экрана или клавиша V открывает живую картину. Их девять: живые краски, стекло, поле точек, шёлк, металл, галактика, тоннель, калейдоскоп и лава.": "Büyük ekranın üstündeki “Ekran koruyucu” düğmesi veya V tuşu canlı bir görüntü açar. Dokuz tane var: canlı boyalar, cam, nokta alanı, ipek, metal, galaksi, tünel, kaleydoskop ve lav.",
+"Полоса двигает громкость самой Ubuntu. Звуковая карта делает это ступенями, и бывают слышны рывки. Выключено: у программы своя плавная громкость": "Çubuk Ubuntu’nun kendi sesini değiştirir. Ses kartı bunu basamaklarla yapar ve sıçramalar duyulabilir. Kapalı: programın kendi yumuşak ses ayarı vardır",
+"Полоса громкости меняет звук только в Mediaris и плавно. 100 % значит «как в системе», выше 100 % программа усиливает.": "Ses çubuğu yalnızca Mediaris’in sesini ve yumuşakça değiştirir. %100 “sistemdeki gibi” demektir, üstünde program sesi yükseltir."
 }

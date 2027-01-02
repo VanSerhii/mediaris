@@ -1,6 +1,6 @@
 """Mediaris: музыка, видео, телевидение и радио в одной программе."""
 APP_ID = "io.github.VanSerhii.Mediaris"
-VERSION = "1.01"
+VERSION = "1.02"
 NAME = "Mediaris"
 REPO = "https://github.com/VanSerhii/mediaris"
 AUTHOR = "VanSerhii"

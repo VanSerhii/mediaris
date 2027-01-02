@@ -274,9 +274,9 @@ class Voice:
 
     def duck(self, on):
         """Пока звучит ответ, фильм и музыка становятся тише."""
-        p, usual = self.app.player, self.app.player.loudness
-        if p.current and not p.untouched:
-            p.mpv["volume"] = usual * .3 if on else usual
+        p = self.app.player
+        if p.current and not p.untouched or not on:
+            p.soften(.3 if on else 1)
 
     def stop(self):
         job, self.job = self.job, None

@@ -14,7 +14,7 @@ CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or f"{HOME}/.config", "m
 DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or f"{HOME}/.local/share", "mediaris")
 CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or f"{HOME}/.cache", "mediaris")
 SHARE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-USER_AGENT = "Mediaris/1.01"
+USER_AGENT = "Mediaris/1.02"
 
 AUDIO = set("mp3 flac ogg oga opus m4a m4b aac wav wma ape wv aiff aif alac mka dsf dff mpc tta ac3 dts".split())
 VIDEO = set("mkv mp4 avi mov webm m4v ts m2ts mts wmv flv mpg mpeg vob ogv 3gp divx rmvb asf mxf".split())
@@ -24,7 +24,7 @@ LISTS = {"m3u", "m3u8"}
 DEFAULTS = {
     "language": "", "scheme": "system", "scheme_sun": True, "scheme_day": "07:00", "scheme_night": "20:00", "nav_order": [], "nav_hidden": [], "met": 0,
     "sync_kind": "", "sync_url": "", "sync_user": "", "sync_token": "", "sync_state": {}, "rec_song": True, "voice_words": {}, "kids_on": False, "kids_minutes": 0, "kids_until": "", "kids_spent": {}, "kids_extra": {}, "pin": "", "fade": 0, "fade_album": True, "book_dirs": [], "book_speed": 1.0, "book_sort": "last", "book_back": True, "palette": "live", "ambient": True, "visual": "ring",
-    "music_dirs": [], "video_dirs": [], "dirs_ready": False, "volume": 80.0, "volume_common": True, "muted": False,
+    "music_dirs": [], "video_dirs": [], "dirs_ready": False, "volume": 100.0, "volume_system": False, "muted": False,
     "repeat": "off", "shuffle": False, "eq_on": False, "eq_preset": "flat", "eq": [0.0] * 10,
     "eq_user": {}, "night": False, "voice": False, "level_tv": False, "gain": "track",
     "hwdec": True, "deinterlace": True, "sub_size": 42, "sub_lang": "", "audio_lang": "",
@@ -142,6 +142,8 @@ class Settings(dict):
             print("settings:", error, file=sys.stderr)
         else:
             self._rebase()
+            if "volume_system" not in saved and saved.get("volume_common", True):  # до 1.02 полоса двигала громкость Ubuntu: своя начинается со 100 %, на слух всё как было
+                self["volume"], self["muted"] = max(100.0, self["volume"]), False
             if not self["torrent_ok"]:  # торренты работают только у тех, кто прочитал, за что отвечает
                 self["lampac_torrents"] = False
         self["scale_base"] = 85

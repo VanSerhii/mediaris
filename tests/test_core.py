@@ -228,4 +228,14 @@ ok("скринсейвер: тишина", ear.loud < .01 and ear.beat < .01)
 tune = lambda c: [max(range(3), key=lambda i: t[i]) for t in SA.tones(c, "fluid")]
 ok("скринсейвер: цвета обложки", tune(["#ff6a3d"])[0] == 0 and len({tuple(t) for t in SA.tones(["#ff6a3d", "#ff6b3e", "#ff6c3f"], "fluid")}) == 3 and SA.tones(["#808080"], "fluid") == SA.tones(None, "fluid"))
 ok("скринсейвер: выбор картин", SA.chosen({"saver_off": ["fluid"]}) == list(LI.SCENES[1:]) and len(SA.chosen({"saver_off": list(LI.SCENES)})) == 9 and all(os.path.exists(os.path.join(LI.HERE, n + ".jpg")) for n in LI.SCENES))
+from mediaris.glide import Glide, nearer
+import time as TM
+way = [100.0]
+while way[-1] != 20: way.append(nearer(way[-1], 20))
+ok("громкость: мелкие шаги", len(way) < 80 and all(a / b <= 1.031 for a, b in zip(way, way[1:])), len(way))
+seen = []; g = Glide(seen.append, 100); g.to(40); TM.sleep(.15); g.to(80); TM.sleep(1); g.to(0); TM.sleep(1.8); g.close()
+ok("громкость: доходит до цели и до тишины", seen[-1] == 0 and 80 in seen and not g.thread.is_alive(), seen[-3:])
+def level(saved):
+    path = os.path.join(tempfile.mkdtemp(), "s.json"); json.dump(saved, open(path, "w")); s = base.Settings(path); return s["volume"], s["muted"], s["volume_system"]
+ok("громкость: переход со старой версии", level({"volume": 35.0, "muted": True}) == (100, False, False) and level({"volume": 35.0, "volume_common": False}) == (35, False, False) and level({"volume": 60.0, "volume_system": False}) == (60, False, False) and level({"volume": 130.0}) == (130, False, False))
 print(f"ИТОГ: {good} из {good + bad}"); sys.exit(bool(bad))

@@ -1401,10 +1401,10 @@ class Window(Dialogs, Adw.ApplicationWindow):
             if left <= 0:
                 self.sleep_at = 0
                 p.pause()
-                p.mpv["volume"] = p.loudness
+                p.soften()
                 self.app.toast(_("Таймер сна: пауза"))
             elif left < 20:  # последние секунды затихаем плавно
-                p.mpv["volume"] = p.loudness * left / 20
+                p.soften(left / 20)
         return True
 
     # ---- клавиши ---------------------------------------------------------------

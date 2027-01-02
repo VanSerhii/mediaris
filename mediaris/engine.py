@@ -110,7 +110,7 @@ class Player(GObject.Object):
         base = dict(vo="libmpv", hwdec="auto-safe" if settings["hwdec"] else "no", idle="yes", osc=False,
                     input_default_bindings=False, input_vo_keyboard=False, terminal=False, ytdl=False,
                     audio_client_name="Mediaris", title="Mediaris", gapless_audio="weak", keep_open="no",
-                    volume=settings["volume"], volume_max=150, mute=settings["muted"], cache="auto",
+                    volume=0 if settings["muted"] else settings["volume"], volume_max=150, cache="auto",
                     audio_display="no", sub_auto="fuzzy", sub_font="Sans", osd_level=0,
                     network_timeout=20, video_timing_offset=0, scale="spline36", user_agent=USER_AGENT, config=False,
                     screenshot_format="png", audio_file_auto="no", deinterlace="auto" if settings["deinterlace"] else "no",
@@ -127,6 +127,9 @@ class Player(GObject.Object):
         self.mpv.register_event_callback(self._event)
         self._pending, self._scheduled = {}, False
         from .fade import Fader
+        from .glide import Glide
+        self.fader, self._soft, self._saving = None, 1.0, 0
+        self.glide = Glide(self._level, self.mpv["volume"])
         self.fader = Fader(self, **options)
         settings.watchers.append(self._setting)
 
@@ -673,9 +676,29 @@ class Player(GObject.Object):
             self.common.put(level=value)
         if self.settings["muted"] and value:
             self.set_mute(False)
-        if save:
-            self.settings.save()
+        if save and not self._saving:  # полосу тянут быстро: на диск пишем один раз
+            self._saving = GLib.timeout_add(700, self._save_volume)
         self.emit("state")
+
+    def _save_volume(self):
+        self._saving = 0
+        self.settings.save()
+        return False
+
+    def soften(self, part=1.0):
+        """Временно тише: таймер сна, голосовой ответ. Громкость человека не меняется."""
+        self._soft = part
+        self.apply_volume()
+
+    def _level(self, value):
+        """Пишет громкость в движок. Вызывается из потока плавной громкости."""
+        fader = self.fader
+        for m in (self.mpv, fader.ghost if fader and fader.stage in ("swap", "mix") else None):
+            try:
+                if m:
+                    m["volume"] = value
+            except (SystemError, RuntimeError, AttributeError):
+                pass
 
     def _gain(self, level):
         """Приглушение перехода, отдельно от громкости человека."""
@@ -692,8 +715,8 @@ class Player(GObject.Object):
         return max(100.0, self.settings["volume"]) if self.shared else self.settings["volume"]
 
     def apply_volume(self):
-        self.mpv["volume"] = self.loudness
-        self.mpv["mute"] = bool(self.settings["muted"]) and not self.shared
+        quiet = self.settings["muted"] and not self.shared
+        self.glide.to(0 if quiet else self.loudness * self._soft)
 
     def show_volume(self, value, muted):
         """Громкость поменяли в системе: только показать."""
@@ -704,9 +727,8 @@ class Player(GObject.Object):
     def set_mute(self, on):
         if self.shared:
             self.common.put(mute=on)
-        else:
-            self.mpv["mute"] = on
         self.settings.put("muted", on)
+        self.apply_volume()
         self.emit("state")
 
     def set_speed(self, value):
@@ -918,6 +940,10 @@ class Player(GObject.Object):
             self.apply_sub_style()
 
     def close(self):
+        if self._saving:
+            GLib.source_remove(self._saving)
+            self._save_volume()
+        self.glide.close()
         self.fader.close()
         self._report(False)
         self._gen += 1

@@ -234,7 +234,7 @@ class Dialogs:
         def change(d, _p):
             minutes = SLEEPS[d.get_selected()][0]
             self.sleep_at = time.time() + minutes * 60 if minutes else 0
-            self.app.player.mpv["volume"] = self.app.player.loudness
+            self.app.player.soften()
         drop.connect("notify::selected", change)
         return drop
 

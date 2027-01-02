@@ -258,8 +258,8 @@ class Output:
         far = Adw.PreferencesGroup(title=_("Ресивер"), description=_("Для домашнего кинотеатра: ресивер получает Dolby и DTS прямо из фильма и сам раскладывает их по колонкам"))
         more = Adw.PreferencesGroup()
         level = Adw.PreferencesGroup(title=_("Громкость"))
-        same = Adw.SwitchRow(title=_("Одна громкость с системой"), subtitle=_("Полоса в программе и громкость Ubuntu меняются вместе. Выключено - у программы своя громкость поверх системной"), active=s["volume_common"])
-        same.connect("notify::active", lambda r, _p: s.put("volume_common", r.get_active()))
+        same = Adw.SwitchRow(title=_("Одна громкость с системой"), subtitle=_("Полоса двигает громкость самой Ubuntu. Звуковая карта делает это ступенями, и бывают слышны рывки. Выключено: у программы своя плавная громкость"), active=s["volume_system"])
+        same.connect("notify::active", lambda r, _p: s.put("volume_system", r.get_active()))
         level.add(same)
         made = []
 

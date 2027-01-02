@@ -2586,8 +2586,6 @@
 "Слово звучит неправильно? Там же откройте «Произношение» и покажите, как надо: «замОк». Есть только в русской программе.": "Uma palavra russa soa errada? Abra ali “Pronúncia” e mostre como se diz. Só com o programa em russo.",
 "Голос помощника выбирают в «Настройках», раздел «Голосовое управление»: пять женских и пять мужских. Скачивается один раз и работает без интернета. Русские ударения программа сверяет со словарём.": "A voz do assistente é escolhida em “Configurações”, “Controle por voz”: cinco femininas e cinco masculinas. É baixada uma vez e funciona sem internet.",
 "Одна громкость с системой": "Mesmo volume do sistema",
-"Полоса в программе и громкость Ubuntu меняются вместе. Выключено - у программы своя громкость поверх системной": "O controle do programa e o volume do Ubuntu mudam juntos. Desligado: o programa tem volume próprio além do sistema",
-"Полоса громкости общая с Ubuntu: меняете здесь - меняется в системе, и наоборот. Своя, отдельная громкость программы: «Настройки», раздел «Звук», «Одна громкость с системой».": "O volume é o mesmo do Ubuntu: mudou aqui, muda no sistema, e vice-versa. Volume separado: “Configurações”, “Som”, “Mesmo volume do sistema”.",
 "Яркая рамка показывает, где вы сейчас: стрелки двигают её, «ОК» нажимает. Тронете мышь - рамка уйдёт. На телевизоре удобнее с режимом «с дивана»: он крупнее.": "Uma moldura viva mostra onde você está: as setas a movem, OK pressiona. Toque no mouse e ela some. Na TV o modo sofá é mais prático: é maior.",
 "Описания фильмов, фотографии и рецензии - из каталога TMDB. Трейлеры показывает проигрыватель YouTube, и на них действуют условия YouTube. Проект не связан с TMDB, YouTube и Google.": "Descrições, fotos e críticas vêm do catálogo TMDB. Os trailers são exibidos pelo player do YouTube, com as condições dele. O projeto não tem ligação com TMDB, YouTube nem Google.",
 "Окна и язык программы": "Janelas e linguagem",
@@ -2742,5 +2740,7 @@
 "Стекло": "Vidro",
 "Поле точек": "Campo de pontos",
 "Калейдоскоп и тоннель вспыхивают на ударах. Если вам нельзя смотреть на мигание, снимите с них отметку.": "O caleidoscópio e o túnel piscam nas batidas. Se luzes piscantes são perigosas para você, desmarque-os.",
-"Кнопка «Скринсейвер» вверху большого экрана или клавиша V открывает живую картину. Их девять: живые краски, стекло, поле точек, шёлк, металл, галактика, тоннель, калейдоскоп и лава.": "O botão “Protetor de tela” no alto da tela grande, ou a tecla V, abre um quadro vivo. São nove: tinta viva, vidro, campo de pontos, seda, metal, galáxia, túnel, caleidoscópio e lava."
+"Кнопка «Скринсейвер» вверху большого экрана или клавиша V открывает живую картину. Их девять: живые краски, стекло, поле точек, шёлк, металл, галактика, тоннель, калейдоскоп и лава.": "O botão “Protetor de tela” no alto da tela grande, ou a tecla V, abre um quadro vivo. São nove: tinta viva, vidro, campo de pontos, seda, metal, galáxia, túnel, caleidoscópio e lava.",
+"Полоса двигает громкость самой Ubuntu. Звуковая карта делает это ступенями, и бывают слышны рывки. Выключено: у программы своя плавная громкость": "A barra move o volume do próprio Ubuntu. A placa de som faz isso em degraus, e podem-se ouvir saltos. Desligado: o programa tem seu próprio volume suave",
+"Полоса громкости меняет звук только в Mediaris и плавно. 100 % значит «как в системе», выше 100 % программа усиливает.": "A barra de volume muda só o som do Mediaris, e de forma suave. 100 % significa “como no sistema”; acima disso, o programa amplifica."
 }

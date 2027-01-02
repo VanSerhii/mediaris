@@ -2231,7 +2231,6 @@ TABLE = {
     'Записываю. Последние секунды тоже сохранятся': 'Recording. The last seconds are saved too',
     'Записано': 'Recorded',
     'Одна громкость с системой': 'Same volume as the system',
-    'Полоса в программе и громкость Ubuntu меняются вместе. Выключено - у программы своя громкость поверх системной': 'The app slider and the Ubuntu volume change together. Off: the app has its own volume on top of the system one',
     'Описания фильмов, фотографии и рецензии - из каталога TMDB. Трейлеры показывает проигрыватель YouTube, и на них действуют условия YouTube. Проект не связан с TMDB, YouTube и Google.': "Film descriptions, photos and reviews come from the TMDB catalogue. Trailers are shown by the YouTube player under YouTube's terms. The project is not affiliated with TMDB, YouTube or Google.",
     'Окна и язык программы': 'Windows and language',
     'На чём написана и чем нарисована': 'What it is written in and drawn with',
@@ -2373,4 +2372,5 @@ TABLE = {
     'Стекло': 'Glass',
     'Поле точек': 'Field of points',
     'Калейдоскоп и тоннель вспыхивают на ударах. Если вам нельзя смотреть на мигание, снимите с них отметку.': 'The kaleidoscope and the tunnel flash on the beat. If flashing light is unsafe for you, untick them.',
+    'Полоса двигает громкость самой Ubuntu. Звуковая карта делает это ступенями, и бывают слышны рывки. Выключено: у программы своя плавная громкость': 'The slider moves the volume of Ubuntu itself. The sound card does this in steps, and jumps can be heard. Off: the app has its own smooth volume',
 }

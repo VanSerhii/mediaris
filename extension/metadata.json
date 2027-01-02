@@ -4,5 +4,5 @@
   "description": "Now playing, favourite channels and stations in the top bar; keeps the Mediaris mini window on top.",
   "url": "https://github.com/VanSerhii/mediaris",
   "shell-version": ["48", "49", "50"],
-  "version-name": "1.01"
+  "version-name": "1.02"
 }
