@@ -107,7 +107,7 @@ class Light:
         self.gl["TexParameteri"](TEX, 0x2803, 0x2901)  # по времени - по кругу
         self.deep = self._kind()
         self.now = 0
-        self.scene, self.old, self.mixin = None, False, 1.0
+        self.scene, self.old, self.mixin, self.args = None, False, 1.0, None
         self.first = True
 
     # ---- мелочи ------------------------------------------------------------------------------
@@ -242,20 +242,23 @@ class Light:
             self._layer(name, w, h, name == "mix")
         for name, part in (("g1", 3), ("g1x", 3), ("g2", 10), ("g2x", 10)):
             self._layer(name, max(8, w // part), max(8, h // part))
-        self.old, self.mixin = False, 1.0
+        self.old, self.mixin, self.args = False, 1.0, None
 
     def change(self, scene):
         """Новая сцена проявляется поверх последнего кадра прежней."""
         if scene == self.scene:
             return
         if self.scene and self.size:
-            self.layers["old"] = self.layers.pop("mix")
-            stale = self.layers.pop("spare", None)
-            if stale and stale[3:] == self.size:
-                self.layers["mix"] = stale
-            else:
-                self._layer("mix", *self.size, True)
-            self.old, self.mixin = True, 0.0
+            if self.args:
+                for name in ("old", "spare"):
+                    if name not in self.layers:
+                        self._layer(name, *self.size)
+                self.gl["BindVertexArray"](self.vao)
+                self._to("spare")
+                self._use("full", "bake", *self.args, uLayer=self._seen("mix"), uGlow=self._seen("g1"), uGlow2=self._seen("g2"), uGlowing=self._glowing(), uOld=self._seen("old"), uMixin=float(self.mixin if self.old else 1))
+                self._quad()
+                self.layers["old"], self.layers["spare"] = self.layers["spare"], self.layers["old"]
+                self.old, self.mixin = True, 0.0
         self.scene = scene
         for name in ("a", "b"):
             if name in self.layers:
@@ -277,7 +280,7 @@ class Light:
         past, now = ("a", "b") if self.now else ("b", "a")
         gl["ActiveTexture"](0x84C1)
         gl["BindTexture"](TEX, self.layers[past][1])
-        args = size, ear, dt, tones
+        args = self.args = size, ear, dt, tones
         if self.scene == "fluid" and not self.deep:  # течению нужны точные числа; старой видеокарте показываем стекло
             self.scene = "glass"
         getattr(self, "_" + self.scene, self._plain)(args, now)
@@ -296,14 +299,16 @@ class Light:
         gl["BindFramebuffer"](FBO, fbo)
         gl["Viewport"](0, 0, w, h)
         self._use("full", "final", *args, uLayer=self._seen("mix"), uGlow=self._seen("g1"), uGlow2=self._seen("g2"), uOld=self._seen("old" if self.old else "mix"),
-                  uMixin=float(self.mixin), uShow=float(show), uGlowing=.75 if self.scene in ("glass", "lava", "fluid") else 1.0)
+                  uMixin=float(self.mixin), uShow=float(show), uGlowing=self._glowing())
         self._quad()
         if self.old and self.mixin >= 1:
             self.old = False
-            self.layers["spare"] = self.layers.pop("old")
         gl["UseProgram"](0)
         gl["ActiveTexture"](0x84C0)
         gl["BindVertexArray"](0)
+
+    def _glowing(self):
+        return .75 if self.scene in ("glass", "lava", "fluid") else 1.0
 
     def _plain(self, args, _now):
         self._to("mix")

@@ -32,3 +32,5 @@ void jet(int i, float asp, out vec2 at, out vec2 go, out float l) {
   float j = float(i), t = uT * (.34 + .05 * j) + j * 2.4; at = vec2(.36 * asp * sin(t * .83 + j), .33 * sin(t * 1.21 + j * 1.7)); float a = t * 1.9 + 2.2 * sin(t * .7 + j); go = vec2(cos(a), sin(a)); float s = spec(.04 + .19 * j); l = .03 + 1.5 * s * s;
 }
 vec2 burst(int i, float asp) { return vec2(uHit[i].x * .6 * asp, (uHit[i].y - .17) * 2.); }
+// граница, по которой новая сцена проступает поверх прежней
+float wipe(vec2 uv, float part) { vec2 a = vec2(uR.x / uR.y, 1.); float n = noise(uv * a * 5.) * .35 + .65 * length((uv - .5) * a); return smoothstep(n - .35, n + .05, part * 1.45 - .05); }
